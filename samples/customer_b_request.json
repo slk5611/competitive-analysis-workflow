@@ -1,0 +1,13 @@
+{
+  "company": {
+    "name": "Buttondown",
+    "website": "https://buttondown.com",
+    "description": "Newsletter platform for independent writers and small teams."
+  },
+  "competitors": [
+    {"name": "Kit", "website": "https://kit.com"},
+    {"name": "beehiiv", "website": "https://www.beehiiv.com"}
+  ],
+  "priorities": ["features", "pricing", "go_to_market"],
+  "recipient_email": "manager-b@example.com"
+}

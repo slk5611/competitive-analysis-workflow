@@ -1,0 +1,13 @@
+{
+  "company": {
+    "name": "Plausible Analytics",
+    "website": "https://plausible.io",
+    "description": "Lightweight, open-source, privacy-friendly web analytics (Google Analytics alternative)."
+  },
+  "competitors": [
+    {"name": "Fathom Analytics", "website": "https://usefathom.com"},
+    {"name": "Simple Analytics", "website": "https://www.simpleanalytics.com"}
+  ],
+  "priorities": ["pricing", "positioning", "target_customers"],
+  "recipient_email": "manager-a@example.com"
+}

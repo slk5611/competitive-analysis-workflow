@@ -1,0 +1,362 @@
+{
+ "file": "06_parse_and_ground.js",
+ "env": {},
+ "input": [
+  {
+   "candidates": [
+    {
+     "finishReason": "STOP",
+     "content": {
+      "parts": [
+       {
+        "text": "```json\n{\"executive_summary\": \"Plausible competes on simplicity and privacy against two similar privacy-first tools.\", \"company_profile\": {\"entity\": \"company\", \"name\": \"Plausible Analytics\", \"overview\": \"Privacy-friendly GA alternative.\", \"key_facts\": [{\"text\": \"Positions itself as a privacy-friendly Google Analytics alternative\", \"source_ids\": [\"S1\"]}, {\"text\": \"Is open source\", \"source_ids\": [\"S99\"]}, {\"text\": \"Has 50,000 paying customers\", \"source_ids\": [\"S1\"]}]}, \"competitor_profiles\": [{\"entity\": \"competitor_1\", \"name\": \"Fathom\", \"overview\": \"x\", \"key_facts\": [{\"text\": \"Plans start from $15/month\", \"source_ids\": [\"S5\"]}, {\"text\": \"Uncited claim\", \"source_ids\": []}]}, {\"entity\": \"competitor_2\", \"name\": \"Simple Analytics\", \"overview\": \"y\", \"key_facts\": []}], \"comparison_table\": [{\"dimension\": \"Pricing & packaging\", \"company\": {\"value\": \"Not publicly available / not verified\", \"status\": \"unavailable\", \"source_ids\": []}, \"competitor_1\": {\"value\": \"From $15/month\", \"status\": \"verified\", \"source_ids\": [\"S5\"]}, \"competitor_2\": {\"value\": \"From $999/month\", \"status\": \"verified\", \"source_ids\": [\"S10\"]}, \"takeaway\": \"Fathom is transparent on price.\"}], \"recommendations\": [{\"priority\": 2, \"title\": \"B\", \"rationale\": \"r\", \"actions\": [\"a\"], \"impact\": \"high\", \"effort\": \"low\", \"supporting_source_ids\": [\"S5\", \"S77\"]}, {\"priority\": 1, \"title\": \"A\", \"rationale\": \"r\", \"actions\": [], \"impact\": \"huge\", \"effort\": \"low\"}], \"limitations\": [\"Model note\"]}\n```"
+       }
+      ]
+     }
+    }
+   ],
+   "usageMetadata": {
+    "totalTokenCount": 1234
+   }
+  }
+ ],
+ "nodes": {
+  "Build LLM request": [
+   {
+    "provider": "gemini",
+    "model": "gemini-2.5-flash"
+   }
+  ],
+  "Research public websites": [
+   {
+    "research": [
+     {
+      "entity": "company",
+      "name": "Plausible Analytics",
+      "website": "https://plausible.io/",
+      "pages": [
+       {
+        "url": "https://plausible.io/",
+        "page_type": "homepage",
+        "title": "Plausible Analytics | Simple, privacy-friendly Google Analytics alternative",
+        "description": "Plausible is a lightweight and open-source Google Analytics alternative. Your website data is 100% yours and the privacy of your visitors is respected.",
+        "text": "Plausible Analytics | Simple, privacy-friendly Google Analytics alternative\nStart free trial Log in\nMy dashboard\nWhy Plausible - Simple analytics dashboard - Lightweight script - Privacy-friendly analytics - Open source - EU-hosted Who it's for - Ecommerce - SaaS - Agencies - Creators & publishers - Public sector - White-label analytics - Enterprise Compare - vs Google Analytics - Migrate from GA4 - vs Matomo - vs Cloudflare Analytics Resources - Documentation - Blog - Tools - Status - Product updates Pricing\n## Easy to use and privacy-friendly Google Analytics alternative\nPlausible is powerful, lightweight analytics. No cookies, just insights. Made and hosted in the EU, powered by European-owned infrastructure. \ud83c\uddea\ud83c\uddfa\nStart free trial\nView live demo\n## Why use Plausible Analytics?\nGoogle Analytics is overkill for most site owners. Plausible gives you clear, useful insights without complexity, training or prior analytics experience.\nAutomatic scroll depth tracking Scroll depth from 1 to 100 percent is tracked automatically on every page. No setup, no tag managers. Create scroll depth goals without code.\nTrack AI traffic See which AI tools like ChatGPT, Perplexity, or Claude send you traffic. Identify pages that attract AI visitors and the conversions they complete.\nAnalyze SEO performance Connect Search Console to see search queries and organic performance directly in your Plausible dashboard. Track SEO content and conversions in one place.\nMeasure paid ads and campaigns Track UT",
+        "truncated": true,
+        "fetched_at": "2026-12-16T10:03:43.877Z",
+        "id": "S1"
+       },
+       {
+        "url": "https://plausible.io/features",
+        "page_type": "product / features",
+        "title": "What you can do with Plausible | Plausible Analytics",
+        "description": "Explore what you can do with Plausible Analytics and discover features built to answer real questions about your website traffic.",
+        "text": "What you can do with Plausible | Plausible Analytics\nStart free trial Log in\nMy dashboard\nWhy Plausible - Simple analytics dashboard - Lightweight script - Privacy-friendly analytics - Open source - EU-hosted Who it's for - Ecommerce - SaaS - Agencies - Creators & publishers - Public sector - White-label analytics - Enterprise Compare - vs Google Analytics - Migrate from GA4 - vs Matomo - vs Cloudflare Analytics Resources - Documentation - Blog - Tools - Status - Product updates Pricing\n## What you can do with Plausible\nEvery feature we build has a purpose. We try to serve that purpose exceptionally well, without making Plausible harder to use or compromising your visitors\u2019 privacy in the process.\nThat means you\u2019ll find capabilities in Plausible that aren\u2019t always easy to find elsewhere, without the complexity that usually comes with more powerful analytics.\nStart free trial\nView live demo\n## AI traffic analytics\nTrack and analyze real visits your website gets from AI assistants like ChatGPT, Claude, Perplexity, Gemini, etc. See which pages attract clicks, how well they engage and whether those visitors complete business goals like signing up or purchasing.\nExplore AI traffic analytics \u2192\n## Explore your stats with AI\nConnect your AI assistant like Claude, ChatGPT, etc., to Plausible and ask questions about traffic, top pages and conversions. Authorize the connection, select your team and start exploring. Our official MCP server provides read-only access and is included on all",
+        "truncated": false,
+        "fetched_at": "2026-12-16T10:03:44.987Z",
+        "id": "S2"
+       },
+       {
+        "url": "https://plausible.io/blog",
+        "page_type": "customers / case studies",
+        "title": "The Plausible Blog | Plausible Analytics",
+        "description": "Stay updated with the Plausible blog. Find practical guides, privacy insights, analytics tips, and the latest product updates.",
+        "text": "The Plausible Blog | Plausible Analytics\nStart free trial Log in\nMy dashboard\nWhy Plausible - Simple analytics dashboard - Lightweight script - Privacy-friendly analytics - Open source - EU-hosted Who it's for - Ecommerce - SaaS - Agencies - Creators & publishers - Public sector - White-label analytics - Enterprise Compare - vs Google Analytics - Migrate from GA4 - vs Matomo - vs Cloudflare Analytics Resources - Documentation - Blog - Tools - Status - Product updates Pricing\n## The Plausible Blog\nWe share insights on website analytics, privacy and lessons from building a simple analytics product for the web.\n## What are you trying to do?\nLeaving Google Analytics\n- Plausible vs GA4: side-by-side comparison\n- How to migrate from Google Analytics\n- Import your GA historical data\n- GA4 underreports time on page by up to 80%\n- How much JavaScript does Google Analytics add?\n- 4 things I hate about GA4\n## Browse by topic\nPrivacy & compliance\n- Is Google Analytics illegal?\n- GDPR-compliant analytics without consent: a lawyer's guide\n- Is Google Analytics CCPA compliant?\n- Cookie consent banners: do you need them?\n- Do I need a privacy policy for my website?\nGA vs Plausible\n- Why you should stop using Google Analytics\n- 58% of tech audiences block Google Analytics\n- Everything complicated in GA, simplified in Plausible\n- How GA4 fills missing data with behavioral modeling\n- Google Analytics counts bots as real traffic\nAnalytics how-tos\n- How to use UTM parameters\n- How to pick the rig",
+        "truncated": true,
+        "fetched_at": "2026-12-16T10:03:45.395Z",
+        "id": "S3"
+       }
+      ],
+      "limitations": [
+       "Plausible Analytics: no public pricing page was found or accessible."
+      ]
+     },
+     {
+      "entity": "competitor_1",
+      "name": "Fathom Analytics",
+      "website": "https://usefathom.com/",
+      "pages": [
+       {
+        "url": "https://usefathom.com/",
+        "page_type": "homepage",
+        "title": "Fathom Analytics: Privacy-First Google Analytics Alternative",
+        "description": "Simple, cookieless website analytics. See your top pages, referrers, AI traffic and conversions on one dashboard. A privacy-first Google Analytics alternative.",
+        "text": "- Fathom Analytics: Privacy-First Google Analytics Alternative\n- Skip to main content Start free trial Sign in\n- Start free trial\n- Pricing\n- View a live demo\n- Sign in\n- Features:\n- What you can do with Fathom\n- How Fathom works\n- EU data isolation\n- Our data journey\n- Security\n- Why Fathom Analytics?\n- Simple to use\n- Privacy-focused\n- Cookieless analytics\n- Researching website analytics?\n- About us\n- Website analytics for:\n- SaaS companies\n- European companies\n- Agencies\n- Compare Fathom with:\n- Google Analytics\n- Matomo\n- Cloudflare Web Analytics\n- Jetpack Stats\n- Resources:\n- Our blog\n- Help centre\n- API documentation\n- Changelog\n- UTM builder\n- Cookie checker\n- Compliance\n- Status\nNew Unlimited Team Members on Every Plan\n## The simple, privacy-first alternative to Google Analytics\nSee where visitors come from, which pages they read, and what converts. Fathom makes your analytics easy to understand, and it respects your visitors\u2019 privacy.\nStart free trial View a live demo\n7-day free trial \u00b7 From $15/month \u00b7 Unlimited team members\nLearn how our dashboard works\nAnalytics for Huberman Lab are solely powered by Fathom. It's such a pleasure to use compared to Google Analytics. There's just the right number of features, and their platform is incredibly intuitive.\nIan Mackey, Huberman Lab I consider Fathom a must have tool if you want to understand what's happening with your website traffic. It's simple, speedy, and accurate.\nRuben Gamez, founder SignWell and Bidsketch For the ",
+        "truncated": true,
+        "fetched_at": "2026-12-16T10:03:44.946Z",
+        "id": "S4"
+       },
+       {
+        "url": "https://usefathom.com/pricing",
+        "page_type": "pricing",
+        "title": "Pricing: plans from $15/month - Fathom Analytics",
+        "description": "Fathom Analytics starts at $15/month for 100,000 pageviews and 50 sites, with every feature and unlimited team members. Start a 7-day free trial.",
+        "text": "- Pricing: plans from $15/month - Fathom Analytics\nSkip to main content Start free trial Sign in\n- Start free trial\n- Pricing\n- View a live demo\n- Sign in\n- Features:\n- What you can do with Fathom\n- How Fathom works\n- EU data isolation\n- Our data journey\n- Security\n- Why Fathom Analytics?\n- Simple to use\n- Privacy-focused\n- Cookieless analytics\n- Researching website analytics?\n- About us\n- Website analytics for:\n- SaaS companies\n- European companies\n- Agencies\n- Compare Fathom with:\n- Google Analytics\n- Matomo\n- Cloudflare Web Analytics\n- Jetpack Stats\n- Resources:\n- Our blog\n- Help centre\n- API documentation\n- Changelog\n- UTM builder\n- Cookie checker\n- Compliance\n- Status\n## Simple and sustainable pricing\nChoose the monthly pageviews you need across all your sites. Every plan includes every feature, unlimited team members , and a 7-day free trial .\n$15/month Up to 100,000 monthly pageviews $25/month Up to 200,000 monthly pageviews $45/month Up to 500,000 monthly pageviews $60/month Up to 1,000,000 monthly pageviews $100/month Up to 2,000,000 monthly pageviews $140/month Up to 5,000,000 monthly pageviews $200/month Up to 10,000,000 monthly pageviews $290/month Up to 15,000,000 monthly pageviews $380/month Up to 20,000,000 monthly pageviews $470/month Up to 25,000,000 monthly pageviews Custom Over 25,000,000 monthly pageviews\nGet 2 months free (switch to yearly) Show more plans Not sure which plan you need? Start small and run Fathom alongside your current analytics during the",
+        "truncated": true,
+        "fetched_at": "2026-12-16T10:03:45.352Z",
+        "id": "S5"
+       },
+       {
+        "url": "https://usefathom.com/features",
+        "page_type": "product / features",
+        "title": "Website Analytics Features - Fathom Analytics",
+        "description": "Understand your website visitors without cookies or privacy-law headaches. Here\u2019s what Fathom includes.",
+        "text": "- Website Analytics Features - Fathom Analytics\nSkip to main content Start free trial Sign in\n- Start free trial\n- Pricing\n- View a live demo\n- Sign in\n- Features:\n- What you can do with Fathom\n- How Fathom works\n- EU data isolation\n- Our data journey\n- Security\n- Why Fathom Analytics?\n- Simple to use\n- Privacy-focused\n- Cookieless analytics\n- Researching website analytics?\n- About us\n- Website analytics for:\n- SaaS companies\n- European companies\n- Agencies\n- Compare Fathom with:\n- Google Analytics\n- Matomo\n- Cloudflare Web Analytics\n- Jetpack Stats\n- Resources:\n- Our blog\n- Help centre\n- API documentation\n- Changelog\n- UTM builder\n- Cookie checker\n- Compliance\n- Status\n## A Google Analytics alternative that\u2019s privacy-focused and cookie-free\nFathom helps you understand your website visitors without spying on them. That\u2019s why thousands of companies, from bootstrapped software companies to Fortune 100s, trust Fathom for their website analytics.\n## Nobody likes cookie banners\nThey annoy your visitors, clutter your layout and slow your pages down. So we invented a new way to count visitors that doesn\u2019t rely on cookies at all. Fathom never sets a cookie in your visitors\u2019 browsers, and it still gives you accurate, useful analytics.\n## Protect the privacy of your website visitors\nFathom is built to help you comply with GDPR, ePrivacy, PECR and CCPA, because digital privacy sits at the core of the product. We\u2019ve had privacy lawyers vet how we collect and store data, and EU visitor da",
+        "truncated": true,
+        "fetched_at": "2026-12-16T10:03:45.741Z",
+        "id": "S6"
+       },
+       {
+        "url": "https://usefathom.com/about",
+        "page_type": "about / company",
+        "title": "About Fathom Analytics: Independent and Self-Funded",
+        "description": "Fathom Analytics has always been happily bootstrapped, fiercely independent and entirely self-funded. Here\u2019s more info about our company.",
+        "text": "- About Fathom Analytics: Independent and Self-Funded\nSkip to main content Start free trial Sign in\n- Start free trial\n- Pricing\n- View a live demo\n- Sign in\n- Features:\n- What you can do with Fathom\n- How Fathom works\n- EU data isolation\n- Our data journey\n- Security\n- Why Fathom Analytics?\n- Simple to use\n- Privacy-focused\n- Cookieless analytics\n- Researching website analytics?\n- About us\n- Website analytics for:\n- SaaS companies\n- European companies\n- Agencies\n- Compare Fathom with:\n- Google Analytics\n- Matomo\n- Cloudflare Web Analytics\n- Jetpack Stats\n- Resources:\n- Our blog\n- Help centre\n- API documentation\n- Changelog\n- UTM builder\n- Cookie checker\n- Compliance\n- Status\n## We\u2019re standing up to big tech\nBig tech companies promised us all the moon but delivered us a dumpster fire instead. They told us that we could have \u201cfree\u201d software, then made billions from it by abusing our data without our consent.\nGoogle Analytics has its tracking code on almost half of all websites on the internet. They don\u2019t charge customers for their software because mining our private habits and targeting us with ads is so darn profitable to them.\nAs citizens of the internet ourselves, we knew the internet deserved better. That\u2019s why we invented the world\u2019s first simple, privacy-first analytics software: Fathom Analytics.\n2018 The year we started\nBillions Of pageviews processed\nSelf-funded Sustainable and profitable\nZero Personal data sold\n## Fathom is used by companies who care about your priva",
+        "truncated": false,
+        "fetched_at": "2026-12-16T10:03:46.120Z",
+        "id": "S7"
+       },
+       {
+        "url": "https://usefathom.com/blog",
+        "page_type": "blog / news / press",
+        "title": "News and updates from Fathom - Fathom Analytics",
+        "description": "Every few weeks we publish articles about Fathom Analytics news and features, as well as topics of interest about privacy and the technology that makes us the fastest analytics on the planet.",
+        "text": "- News and updates from Fathom - Fathom Analytics\nSkip to main content Start free trial Sign in\n- Start free trial\n- Pricing\n- View a live demo\n- Sign in\n- Features:\n- What you can do with Fathom\n- How Fathom works\n- EU data isolation\n- Our data journey\n- Security\n- Why Fathom Analytics?\n- Simple to use\n- Privacy-focused\n- Cookieless analytics\n- Researching website analytics?\n- About us\n- Website analytics for:\n- SaaS companies\n- European companies\n- Agencies\n- Compare Fathom with:\n- Google Analytics\n- Matomo\n- Cloudflare Web Analytics\n- Jetpack Stats\n- Resources:\n- Our blog\n- Help centre\n- API documentation\n- Changelog\n- UTM builder\n- Cookie checker\n- Compliance\n- Status\n## News and updates from Fathom\nEvery few weeks we publish articles about Fathom Analytics news and features, as well as topics of interest about Laravel, and the changing privacy-focused business landscape. Old-school? Grab the RSS .\nWritten by humans, for humans. Every post is written by hand, without AI.\n## Latest blog posts\n## How we secure our analytics script\nA compromised third-party script drained $2.6 million from Polymarket users. Here's what we know about the attack and how we protect the Fathom script.\nWritten by Jack Ellis October 30, 2026\n## Migrating 6.5 billion rows from MongoDB\nWe moved 6.5 billion rows of Gauges data from MongoDB into ClickHouse.\nWritten by Jack Ellis July 27, 2026\n## Two database migrations and a divorce\nHow we rebuilt Fathom\u2019s analytics engine and migrated 65 billion data",
+        "truncated": false,
+        "fetched_at": "2026-12-16T10:03:46.504Z",
+        "id": "S8"
+       }
+      ],
+      "limitations": []
+     },
+     {
+      "entity": "competitor_2",
+      "name": "Simple Analytics",
+      "website": "https://www.simpleanalytics.com/",
+      "pages": [
+       {
+        "url": "https://www.simpleanalytics.com/",
+        "page_type": "homepage",
+        "title": "Simple Analytics",
+        "description": "Run Simple Analytics alongside GA4 to compare observed website traffic. Book a demo to plan a free 30-day proof of concept.",
+        "text": "Simple Analytics\nCapterra\n4.8\nEU owned\nAmsterdam\nUsers\n31,300+\nGDPR\nCompliant\nSOC 2\nIn progress\n## See the traffic Google Analytics misses\nRun Simple Analytics alongside GA4 to measure website traffic when visitors reject consent.\nBook a demo View live dashboard\n- No cookies\n- No personal data\n- No visitor IDs\n- EU-hosted\nThe consent gap\nTraffic reported (GA4)\nTraffic observed (Simple Analytics)\nShowing full picture...\nPageviews\nFull picture\nIllustrative comparison. Actual differences depend on your setup.\nBloomberg\nMichelin\nHyundai\nGOV.UK\nPolkadot\nBank of England\nSketch\nExcalidraw\nNomads\nWhere GA4 loses visibility\nGA4 can use persistent identifiers. Simple Analytics calculates session starts without creating visitor identities.\n## Where GA4 loses visibility\nWhen analytics consent is denied, Basic Consent Mode blocks Google tags. Advanced Consent Mode can send cookieless pings. Eligible properties can use behavioral modeling for users and sessions in supported reports.\nMeasure traffic without relying on Consent Mode modeling. Simple Analytics gives you an independent, observed dataset to compare with GA4, even when visitors reject consent.\nHow sessions without consent work \u2192\n## Add a cookieless layer to GA4.\nGA4 still runs your reporting, audiences, and conversion workflows. Simple Analytics adds the cookieless baseline, so analysts can see what GA4 reports alongside independently recorded pageviews and events.\n## Google Analytics\nIdentifier-based analysis\nUsers and sessions ",
+        "truncated": false,
+        "fetched_at": "2026-12-16T10:03:45.408Z",
+        "id": "S9"
+       },
+       {
+        "url": "https://www.simpleanalytics.com/pricing",
+        "page_type": "pricing",
+        "title": "Pricing - Simple Analytics",
+        "description": "Explore self-serve pricing or book a demo to plan a free 30-day proof of concept alongside GA4.",
+        "text": "Pricing - Simple Analytics\n## Pricing.\nChoose the setup that fits how your team uses analytics\nSelf-serve\n## Simple, privacy-friendly analytics\nPayment frequency Monthly\nAnnually\n2 months free\nA simple dashboard to understand your website traffic\n$20 /month\nEstimate your monthly pageviews\n100k\n100k 100k pageviews 2.5M\n- See your website traffic in seconds\n- One-page dashboard, no configuration\n- No cookies, no consent banners, no personal data\n- EU-hosted and compliant by design\nWant to see all features? Compare all features.\nStart for free Includes 1 user +$20/mo per extra user\nFree for hobby sites\n1 user 5 websites\n1 month history The Free plan keeps the latest month of analytics data in your dashboard. Badge required\nStart for free\nEnterprise\n## Run Simple Analytics\nalongside GA4\nMeasure the traffic GA4 misses when visitors reject consent.\nObserved traffic\nMeasure traffic without relying on Consent Mode modeling.\nCampaign comparisons\nCompare campaign traffic with what GA4 reports.\nAPI & BI access\nUse APIs and exports in your existing reporting tools.\nTraffic or measurement?\nCheck whether traffic is falling or GA4 is measuring less.\n## Test it on your own website. Free for 30 days.\nWe\u2019ll help optimize your setup and review the comparison together, including support for proxies and custom domains where needed.\nBook a demo Custom pricing \u00b7 Discuss your requirements on the call\nBloomberg\nMichelin\nHyundai\nGOV.UK\nPolkadot\nBank of England\nSketch\nExcalidraw\nNomads\nShow all plan fe",
+        "truncated": true,
+        "fetched_at": "2026-12-16T10:03:46.698Z",
+        "id": "S10"
+       },
+       {
+        "url": "https://www.simpleanalytics.com/features",
+        "page_type": "product / features",
+        "title": "Features - Simple Analytics",
+        "description": "Explore all the powerful features Simple Analytics offers for privacy-friendly website analytics.",
+        "text": "Features - Simple Analytics\n## What you can do with Simple Analytics\nUnderstand your website traffic without losing data or violating your visitors' privacy. Simple Analytics gives you three core capabilities:\n## Understand your traffic\nSee where visitors come from and how they browse your site, even when they reject consent.\n## Track what matters\nMonitor the events and goals that drive your business.\n## Use your data anywhere\nExport, embed, or get reports delivered to your inbox.\n## Filters\nFind exactly what you're looking for. Filter by country, referrer, UTM parameters, device type, browser, and more.\nLearn more \u2192\n## Event Tracking\nTrack button clicks, form submissions, downloads, and custom interactions. Automated events script included.\n## Goals & Funnels\nDefine what success looks like and track it. Create multi-step funnels to see where visitors drop off in your conversion flow.\n## Share & Export\n## Email Reports\nWeekly or monthly reports delivered to your inbox.\n## Embed Charts\nDisplay live visitor stats on your website.\nLearn more \u2192 Loading chart...\n## Export Your Data \u2192\nDownload as CSV or use our APIs.\n## Import Google Analytics \u2192\nBring your GA4 historical data.\n## Connect AI apps \u2192\nAsk Claude or ChatGPT about your stats with MCP.\n## More features\n## Browser Extension \u2192\nBlock your own visits. Chrome and Firefox.\n## Custom Views \u2192\nFiltered dashboards and shared access.\n## Mini Websites \u2192\nScreenshots of your referrers.\n## Annotations \u2192\nMark important events on your cha",
+        "truncated": false,
+        "fetched_at": "2026-12-16T10:03:47.847Z",
+        "id": "S11"
+       },
+       {
+        "url": "https://www.simpleanalytics.com/customers",
+        "page_type": "customers / case studies",
+        "title": "Customer stories - Simple Analytics",
+        "description": "How teams use Simple Analytics: an independent count next to GA4, a simpler replacement for Google Analytics, or analytics without personal data from day one.",
+        "text": "Customer stories - Simple Analytics\nCustomers\n## How teams use Simple Analytics\n31k+ users rely on Simple Analytics. Teams use it for three jobs: an independent count next to GA4, a simpler replacement for Google Analytics, or analytics without personal data from day one.\nAlongside GA4 Switched from Google Analytics Privacy from day one\nTrusted by teams at\nBloomberg\nMichelin\nHyundai\nGOV.UK\nPolkadot\nBank of England\nSketch\nExcalidraw\nNomads\nEnterprise and agencies\n## Running Simple Analytics alongside GA4\nKeep GA4 and your consent banner. Add an independent pageview count that doesn't depend on consent, and compare the two.\nHebban \u00b7 Dutch book community\n## A second traffic count next to GA4\nHebban ran Simple Analytics next to GA4 and compared the reported pageview totals.\nSimple Analytics counted about 431,000 more pageviews, 27% more than GA4. The gap can come from consent rejection, blocking or differences in implementation.\nRead the Hebban comparison \u2192\nGA4 page_view events \u22481.6M\nSimple Analytics pageviews 2,031,468\nDifference \u2248431,000\nVertoDigital \u00b7 B2B agency \u00b7 In progress\n## A conversion check for client reporting\nVertoDigital is building a check that compares demo requests, form submissions and downloads in Simple Analytics and GA4 on its own website, to inform its client work. Results follow once the comparison has run.\nRead the VertoDigital story \u2192\n- 01 Define the same action in both tools\n- 02 Separate the event from the consent check\n- 03 Compare counts in the client ",
+        "truncated": false,
+        "fetched_at": "2026-12-16T10:03:49.029Z",
+        "id": "S12"
+       },
+       {
+        "url": "https://www.simpleanalytics.com/about",
+        "page_type": "about / company",
+        "title": "About Simple Analytics",
+        "description": "Simple Analytics is privacy-first web analytics from Amsterdam: no cookies, no personal data. Founded in 2018, independent, self-funded, run by a team of three.",
+        "text": "About Simple Analytics\nEst. 2018 in Amsterdam\n## A small team with a big mission\nSimple Analytics is a privacy-first web analytics tool that shows website owners and marketing teams their pageviews, referrers, campaigns and events, without cookies or personal data.\nWe're a three-person team based in the Netherlands, building privacy-first analytics for the web. Independent, self-funded, and driven by the belief that you don't need personal data to understand your audience.\n31k+\nUsers\n2018\nFounded\n100%\nSelf-Funded\nCookies Used\nTrusted by teams at\nBloomberg\nMichelin\nHyundai\nGOV.UK\nPolkadot\nBank of England\nSketch\nExcalidraw\nNomads\n## From privacy concern to product\nSimple Analytics started in September 2018 when Adriaan, a developer from the Netherlands, grew frustrated with the state of web analytics. Every tool on the market demanded personal data from visitors - cookies, IP addresses, fingerprints - just to show page view counts.\nHe built the first version of Simple Analytics as a one-person project: a lightweight script that gives website owners the insights they need without tracking individuals. No cookie banners required.\nIn 2022, Iron joined as co-founder to lead marketing and growth. Alex came on board to strengthen the engineering side. Together, the three of us are building the analytics tool we always wished existed - fast, simple, and private by default.\n## Our principles\nPrivacy First\nNo cookies, no personal data, no fingerprinting. Ever.\nEU-Based\nHeadquartered in ",
+        "truncated": false,
+        "fetched_at": "2026-12-16T10:03:50.269Z",
+        "id": "S13"
+       },
+       {
+        "url": "https://www.simpleanalytics.com/blog",
+        "page_type": "blog / news / press",
+        "title": "Blog of Simple Analytics",
+        "description": "Follow our journey to fight for privacy against Google Analytics and learn what is happening in the privacy landscape.",
+        "text": "Blog of Simple Analytics\n## Blog.\nFollow our journey to fight for privacy & against Google Analytics.\n## The EU wants to kill cookie banners\nThe EU wants to end annoying cookie pop-ups by letting users set their consent once in their browser. If passed, websites will have to respect those choices.\nNov 20, 2025\n## Google is tracking you (even when you use DuckDuckGo)\nGoogle tracks users even on DuckDuckGo via Analytics and embeds. A new study shows how deep Google\u2019s web tracking really goes.\nJul 14, 2025\n## German court rules Meta\u2019s tracking tech violates GDPR\nGerman court rules Meta\u2019s tracking tech violates GDPR, allowing lawsuits without proof of harm. Big risks ahead for sites using Meta pixels.\nJul 10, 2025\n## Simple Analytics as an alternative to Google Analytics\nWhat are the differences between Simple Analytics and Google Analytics, and why is Simple Analytics a great alternative.\nJan 7, 2022\n## Cookieless website analytics: what is measured, and what is inferred?\nCompare cookieless collection, temporary identifiers and calculated session starts before comparing analytics totals.\nMar 22, 2022\n## Practical privacy tips for your business\nAs the founder of a privacy-first analytics tool, I'm sharing my practical privacy tips for your business.\nMay 28, 2020\n## Why its time to move away from Google Analytics\nGoogle Analytics is banned in some EU member states and more are likely to follow. Here is to why you should remove Google Analytics today.\nJul 5, 2022\n## The EU-US data ",
+        "truncated": false,
+        "fetched_at": "2026-12-16T10:03:51.496Z",
+        "id": "S14"
+       }
+      ],
+      "limitations": []
+     }
+    ],
+    "sources": [
+     {
+      "id": "S1",
+      "entity": "company",
+      "url": "https://plausible.io/",
+      "title": "Plausible Analytics | Simple, privacy-friendly Google Analytics alternative",
+      "page_type": "homepage",
+      "fetched_at": "2026-12-16T10:03:43.877Z"
+     },
+     {
+      "id": "S2",
+      "entity": "company",
+      "url": "https://plausible.io/features",
+      "title": "What you can do with Plausible | Plausible Analytics",
+      "page_type": "product / features",
+      "fetched_at": "2026-12-16T10:03:44.987Z"
+     },
+     {
+      "id": "S3",
+      "entity": "company",
+      "url": "https://plausible.io/blog",
+      "title": "The Plausible Blog | Plausible Analytics",
+      "page_type": "customers / case studies",
+      "fetched_at": "2026-12-16T10:03:45.395Z"
+     },
+     {
+      "id": "S4",
+      "entity": "competitor_1",
+      "url": "https://usefathom.com/",
+      "title": "Fathom Analytics: Privacy-First Google Analytics Alternative",
+      "page_type": "homepage",
+      "fetched_at": "2026-12-16T10:03:44.946Z"
+     },
+     {
+      "id": "S5",
+      "entity": "competitor_1",
+      "url": "https://usefathom.com/pricing",
+      "title": "Pricing: plans from $15/month - Fathom Analytics",
+      "page_type": "pricing",
+      "fetched_at": "2026-12-16T10:03:45.352Z"
+     },
+     {
+      "id": "S6",
+      "entity": "competitor_1",
+      "url": "https://usefathom.com/features",
+      "title": "Website Analytics Features - Fathom Analytics",
+      "page_type": "product / features",
+      "fetched_at": "2026-12-16T10:03:45.741Z"
+     },
+     {
+      "id": "S7",
+      "entity": "competitor_1",
+      "url": "https://usefathom.com/about",
+      "title": "About Fathom Analytics: Independent and Self-Funded",
+      "page_type": "about / company",
+      "fetched_at": "2026-12-16T10:03:46.120Z"
+     },
+     {
+      "id": "S8",
+      "entity": "competitor_1",
+      "url": "https://usefathom.com/blog",
+      "title": "News and updates from Fathom - Fathom Analytics",
+      "page_type": "blog / news / press",
+      "fetched_at": "2026-12-16T10:03:46.504Z"
+     },
+     {
+      "id": "S9",
+      "entity": "competitor_2",
+      "url": "https://www.simpleanalytics.com/",
+      "title": "Simple Analytics",
+      "page_type": "homepage",
+      "fetched_at": "2026-12-16T10:03:45.408Z"
+     },
+     {
+      "id": "S10",
+      "entity": "competitor_2",
+      "url": "https://www.simpleanalytics.com/pricing",
+      "title": "Pricing - Simple Analytics",
+      "page_type": "pricing",
+      "fetched_at": "2026-12-16T10:03:46.698Z"
+     },
+     {
+      "id": "S11",
+      "entity": "competitor_2",
+      "url": "https://www.simpleanalytics.com/features",
+      "title": "Features - Simple Analytics",
+      "page_type": "product / features",
+      "fetched_at": "2026-12-16T10:03:47.847Z"
+     },
+     {
+      "id": "S12",
+      "entity": "competitor_2",
+      "url": "https://www.simpleanalytics.com/customers",
+      "title": "Customer stories - Simple Analytics",
+      "page_type": "customers / case studies",
+      "fetched_at": "2026-12-16T10:03:49.029Z"
+     },
+     {
+      "id": "S13",
+      "entity": "competitor_2",
+      "url": "https://www.simpleanalytics.com/about",
+      "title": "About Simple Analytics",
+      "page_type": "about / company",
+      "fetched_at": "2026-12-16T10:03:50.269Z"
+     },
+     {
+      "id": "S14",
+      "entity": "competitor_2",
+      "url": "https://www.simpleanalytics.com/blog",
+      "title": "Blog of Simple Analytics",
+      "page_type": "blog / news / press",
+      "fetched_at": "2026-12-16T10:03:51.496Z"
+     }
+    ],
+    "limitations": [
+     "Plausible Analytics: no public pricing page was found or accessible."
+    ],
+    "stats": {
+     "pages": 14,
+     "per_entity": {
+      "company": 3,
+      "competitor_1": 5,
+      "competitor_2": 6
+     }
+    }
+   }
+  ],
+  "Verify signature & validate": [
+   {
+    "ok": true,
+    "status": 202,
+    "request": {
+     "analysis_id": "f31bf303-f654-4e64-ae29-beb4b5bd85ee",
+     "run_id": "3d65b9a5-06a9-4808-b5a4-685cdf88e06e",
+     "attempt": 1,
+     "callback_path": "/internal/n8n/callback",
+     "priorities": [
+      "pricing",
+      "positioning"
+     ],
+     "targets": [
+      {
+       "entity": "company",
+       "name": "Plausible Analytics",
+       "website": "https://plausible.io/",
+       "description": null
+      },
+      {
+       "entity": "competitor_1",
+       "name": "Fathom Analytics",
+       "website": "https://usefathom.com/"
+      },
+      {
+       "entity": "competitor_2",
+       "name": "Simple Analytics",
+       "website": "https://www.simpleanalytics.com/"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,118 @@
+{% macro cite(ids) -%}
+{%- for i in ids if i in sources %} [[{{ i }}]({{ sources[i].url }})]{% endfor -%}
+{%- endmacro %}
+{% macro insights(items) -%}
+{% for x in items %}
+- {{ x.text }}{{ cite(x.supporting_source_ids) }}
+{% else %}
+- _None identified from the available evidence._
+{% endfor %}
+{%- endmacro %}
+{% macro cell(c) -%}
+{%- if c.status == "unavailable" -%}_{{ c.value | mdcell }}_
+{%- elif c.status == "unverified" -%}{{ c.value | mdcell }} ⚠️ _unverified_
+{%- else -%}{{ c.value | mdcell }}{{ cite(c.source_ids) }}{%- endif -%}
+{%- endmacro %}
+{% macro profile(p) %}
+**Website:** {{ p.website or "n/a" }}
+
+_{{ p.overview }}_ <sub>(AI summary)</sub>
+
+**Sourced facts**
+{% for f in p.key_facts %}
+- {{ f.text }}{{ cite(f.source_ids) }}{% if f.verification == "unverified" %} ⚠️ _unverified_{% endif %}
+
+{% else %}
+- _No verifiable facts could be collected._
+{% endfor %}
+{% endmacro %}
+# Competitive Analysis: {{ names.company }} vs {{ names.competitor_1 }} vs {{ names.competitor_2 }}
+
+| | |
+|---|---|
+| Analysis ID | `{{ analysis.id }}` |
+| Generated | {{ r.meta.generated_at or "" }} |
+| Model | {{ r.meta.llm_provider or "?" }} / {{ r.meta.llm_model or "?" }} |
+| Priorities | {{ (analysis.priorities or ["(none - all dimensions)"]) | join(", ") }} |
+
+> **How to read this report.** Statements with citations like [S1] are *sourced facts* taken from the listed public pages.
+> Sections marked _AI interpretation_ are the model's analysis of those facts. "Not publicly available / not verified" means
+> the information could not be found on the pages that were collected; nothing was invented to fill the gap.
+
+## 1. Executive summary <sub>(AI interpretation)</sub>
+
+{{ r.executive_summary }}
+
+## 2. Company profile — {{ names.company }}
+{{ profile(r.company_profile) }}
+## 3. Competitor profiles
+{% for p in r.competitor_profiles %}
+
+### {{ p.name }}
+{{ profile(p) }}
+{% endfor %}
+
+## 4. Comparison table <sub>(sourced facts)</sub>
+
+| Dimension | {{ names.company | mdcell }} | {{ names.competitor_1 | mdcell }} | {{ names.competitor_2 | mdcell }} | What it means <sub>(AI)</sub> |
+|---|---|---|---|---|
+{% for row in r.comparison_table %}
+| **{{ row.dimension | mdcell }}** | {{ cell(row.company) }} | {{ cell(row.competitor_1) }} | {{ cell(row.competitor_2) }} | {{ (row.takeaway or "") | mdcell }} |
+{% endfor %}
+
+## 5. Similarities <sub>(AI interpretation)</sub>
+{{ insights(r.similarities) }}
+
+## 6. Key differentiators <sub>(AI interpretation)</sub>
+{{ insights(r.key_differentiators) }}
+
+## 7. Strengths and weaknesses <sub>(AI interpretation)</sub>
+{% for key in entities %}
+{% set sw = sw_by_entity.get(key) %}
+
+### {{ names[key] }}
+**Strengths**
+{{ insights(sw.strengths if sw else []) }}
+**Weaknesses**
+{{ insights(sw.weaknesses if sw else []) }}
+{% endfor %}
+
+## 8. Market gaps / underserved needs <sub>(AI interpretation)</sub>
+{{ insights(r.market_gaps) }}
+
+## 9. Opportunities <sub>(AI interpretation)</sub>
+{{ insights(r.opportunities) }}
+
+## 10. Threats <sub>(AI interpretation)</sub>
+{{ insights(r.threats) }}
+
+## 11. Prioritised recommendations <sub>(AI interpretation)</sub>
+{% for rec in r.recommendations %}
+
+### {{ rec.priority }}. {{ rec.title }}
+_Impact: {{ rec.impact }} · Effort: {{ rec.effort }}_{{ cite(rec.supporting_source_ids) }}
+
+{{ rec.rationale }}
+{% for a in rec.actions %}
+- {{ a }}
+{% endfor %}
+{% endfor %}
+
+## 12. Sources
+{% for key in entities %}
+
+**{{ names[key] }}**
+{% for s in sources_by_entity[key] %}
+- **[{{ s.id }}]** [{{ s.title or s.url }}]({{ s.url }}){% if s.page_type %} — {{ s.page_type }}{% endif %}{% if s.fetched_at %} (retrieved {{ s.fetched_at[:10] }}){% endif %}
+
+{% else %}
+- _No pages could be collected._
+{% endfor %}
+{% endfor %}
+
+## 13. Limitations
+{% for l in r.limitations %}
+- {{ l }}
+{% else %}
+- None recorded.
+{% endfor %}

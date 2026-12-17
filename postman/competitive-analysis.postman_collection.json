@@ -1,0 +1,1227 @@
+{
+  "info": {
+    "name": "Competitive Analysis PoC",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "FastAPI + n8n + LLM + per-customer Gmail. Run folders in order. Set recipientA/recipientB to inboxes you control. Gmail connect returns a URL you must open in a browser (OAuth consent)."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "emailCustomerA",
+      "value": "customer-a@postman.example.com"
+    },
+    {
+      "key": "passwordCustomerA",
+      "value": "change-me-A-123"
+    },
+    {
+      "key": "emailCustomerB",
+      "value": "customer-b@postman.example.com"
+    },
+    {
+      "key": "passwordCustomerB",
+      "value": "change-me-B-123"
+    },
+    {
+      "key": "recipientA",
+      "value": "manager-a@example.com"
+    },
+    {
+      "key": "recipientB",
+      "value": "manager-b@example.com"
+    },
+    {
+      "key": "tokenA",
+      "value": ""
+    },
+    {
+      "key": "tokenB",
+      "value": ""
+    },
+    {
+      "key": "analysisA",
+      "value": ""
+    },
+    {
+      "key": "analysisB",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Health",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Register Customer A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailCustomerA}}\",\n  \"password\": \"{{passwordCustomerA}}\",\n  \"name\": \"Customer A\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 or already exists', () => pm.expect([201,409]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register Customer B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailCustomerB}}\",\n  \"password\": \"{{passwordCustomerB}}\",\n  \"name\": \"Customer B\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 or already exists', () => pm.expect([201,409]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login Customer A",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailCustomerA}}\",\n  \"password\": \"{{passwordCustomerA}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('tokenA', pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login Customer B",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{emailCustomerB}}\",\n  \"password\": \"{{passwordCustomerB}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('tokenB', pm.response.json().access_token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Me (Customer A)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Gmail connection",
+      "item": [
+        {
+          "name": "Gmail connect URL (Customer A)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gmail/connect",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gmail",
+                "connect"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Open authorization_url in a browser and sign in with Gmail account A."
+          }
+        },
+        {
+          "name": "Gmail connect URL (Customer B)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gmail/connect",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gmail",
+                "connect"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenB}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Open authorization_url in a browser and sign in with Gmail account B."
+          }
+        },
+        {
+          "name": "Gmail status (Customer A)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gmail/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gmail",
+                "status"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Gmail status (Customer B)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gmail/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gmail",
+                "status"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Disconnect Gmail (Customer A) - optional",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/gmail/connection",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "gmail",
+                "connection"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Analyses",
+      "item": [
+        {
+          "name": "Create analysis (Customer A)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/analyses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company\": {\n    \"name\": \"Plausible Analytics\",\n    \"website\": \"https://plausible.io\",\n    \"description\": \"Lightweight, open-source, privacy-friendly web analytics (Google Analytics alternative).\"\n  },\n  \"competitors\": [\n    {\n      \"name\": \"Fathom Analytics\",\n      \"website\": \"https://usefathom.com\"\n    },\n    {\n      \"name\": \"Simple Analytics\",\n      \"website\": \"https://www.simpleanalytics.com\"\n    }\n  ],\n  \"priorities\": [\n    \"pricing\",\n    \"positioning\",\n    \"target_customers\"\n  ],\n  \"recipient_email\": \"{{recipientA}}\"\n}"
+            },
+            "description": "Triggers the shared n8n workflow in the background. Poll the status request until completed/failed."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('202 queued', () => { pm.response.to.have.status(202); pm.expect(pm.response.json().status).to.eql('queued'); });",
+                  "pm.collectionVariables.set('analysisA', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create analysis (Customer B)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/analyses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenB}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company\": {\n    \"name\": \"Buttondown\",\n    \"website\": \"https://buttondown.com\",\n    \"description\": \"Newsletter platform for independent writers and small teams.\"\n  },\n  \"competitors\": [\n    {\n      \"name\": \"Kit\",\n      \"website\": \"https://kit.com\"\n    },\n    {\n      \"name\": \"beehiiv\",\n      \"website\": \"https://www.beehiiv.com\"\n    }\n  ],\n  \"priorities\": [\n    \"features\",\n    \"pricing\",\n    \"go_to_market\"\n  ],\n  \"recipient_email\": \"{{recipientB}}\"\n}"
+            },
+            "description": "Triggers the shared n8n workflow in the background. Poll the status request until completed/failed."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('202 queued', () => { pm.response.to.have.status(202); pm.expect(pm.response.json().status).to.eql('queued'); });",
+                  "pm.collectionVariables.set('analysisB', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Status (Customer A)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analyses/{{analysisA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses",
+                "{{analysisA}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Status (Customer B)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analyses/{{analysisB}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses",
+                "{{analysisB}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List (Customer A)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analyses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Report JSON (Customer A)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analyses/{{analysisA}}/report",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses",
+                "{{analysisA}}",
+                "report"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Report Markdown (Customer A)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analyses/{{analysisA}}/report?format=markdown",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses",
+                "{{analysisA}}",
+                "report"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "markdown"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Report HTML (Customer B)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analyses/{{analysisB}}/report?format=html",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses",
+                "{{analysisB}}",
+                "report"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "html"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Retry failed analysis (Customer A)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analyses/{{analysisA}}/retry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses",
+                "{{analysisA}}",
+                "retry"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Email delivery",
+      "item": [
+        {
+          "name": "Send report (Customer A)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analyses/{{analysisA}}/send-email",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses",
+                "{{analysisA}}",
+                "send-email"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Sent from Customer A's connected Gmail to the analysis recipient."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('sent', () => { pm.response.to.have.status(201); pm.expect(pm.response.json().status).to.eql('sent'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Send report (Customer B)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analyses/{{analysisB}}/send-email",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses",
+                "{{analysisB}}",
+                "send-email"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenB}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('sent', () => { pm.response.to.have.status(201); pm.expect(pm.response.json().status).to.eql('sent'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delivery history (Customer A)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analyses/{{analysisA}}/email-deliveries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses",
+                "{{analysisA}}",
+                "email-deliveries"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Isolation checks (expect 404/422)",
+      "item": [
+        {
+          "name": "A reads B's analysis -> 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analyses/{{analysisB}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses",
+                "{{analysisB}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A reads B's report -> 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analyses/{{analysisB}}/report",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses",
+                "{{analysisB}}",
+                "report"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A emails B's report -> 404",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analyses/{{analysisB}}/send-email",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses",
+                "{{analysisB}}",
+                "send-email"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A picks a sender -> 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/analyses/{{analysisA}}/send-email",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses",
+                "{{analysisA}}",
+                "send-email"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sender_email\": \"customer-b@gmail.com\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Forged customer_id -> 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/analyses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company\": {\n    \"name\": \"Plausible Analytics\",\n    \"website\": \"https://plausible.io\",\n    \"description\": \"Lightweight, open-source, privacy-friendly web analytics (Google Analytics alternative).\"\n  },\n  \"competitors\": [\n    {\n      \"name\": \"Fathom Analytics\",\n      \"website\": \"https://usefathom.com\"\n    },\n    {\n      \"name\": \"Simple Analytics\",\n      \"website\": \"https://www.simpleanalytics.com\"\n    }\n  ],\n  \"priorities\": [\n    \"pricing\",\n    \"positioning\",\n    \"target_customers\"\n  ],\n  \"recipient_email\": \"{{recipientA}}\",\n  \"customer_id\": \"00000000-0000-0000-0000-000000000000\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('422', () => pm.response.to.have.status(422));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "No token -> 401",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analyses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Failure cases",
+      "item": [
+        {
+          "name": "Analysis with unreachable sites -> failed NO_PUBLIC_EVIDENCE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/analyses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company\": {\n    \"name\": \"Ghost Startup\",\n    \"website\": \"https://ghost-startup.invalid\"\n  },\n  \"competitors\": [\n    {\n      \"name\": \"Phantom Co\",\n      \"website\": \"https://phantom-co.invalid\"\n    },\n    {\n      \"name\": \"Nowhere Inc\",\n      \"website\": \"https://nowhere-inc.invalid\"\n    }\n  ],\n  \"priorities\": [\n    \"pricing\"\n  ],\n  \"recipient_email\": \"manager-a@example.com\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('failedAnalysis', pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Status of failing analysis",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/analyses/{{failedAnalysis}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses",
+                "{{failedAnalysis}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Email with recipient == sender -> 422, analysis stays completed",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/analyses/{{analysisA}}/send-email",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses",
+                "{{analysisA}}",
+                "send-email"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient_email\": \"PUT-CUSTOMER-A-GMAIL-HERE@gmail.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Invalid request -> 422",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/analyses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analyses"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenA}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company\": {\n    \"name\": \"X\"\n  },\n  \"competitors\": [],\n  \"recipient_email\": \"nope\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

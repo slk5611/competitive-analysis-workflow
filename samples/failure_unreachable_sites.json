@@ -1,0 +1,9 @@
+{
+  "company": {"name": "Ghost Startup", "website": "https://ghost-startup.invalid"},
+  "competitors": [
+    {"name": "Phantom Co", "website": "https://phantom-co.invalid"},
+    {"name": "Nowhere Inc", "website": "https://nowhere-inc.invalid"}
+  ],
+  "priorities": ["pricing"],
+  "recipient_email": "manager-a@example.com"
+}

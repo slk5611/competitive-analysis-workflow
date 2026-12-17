@@ -1,0 +1,57 @@
+{
+  "_comment": "TEST FIXTURE ONLY - hand-written sample of the report schema used by automated tests. Not real research output.",
+  "executive_summary": "Acme Analytics competes on ease of use; Rival One is cheaper at entry level and Rival Two targets enterprises.",
+  "company_profile": {
+    "entity": "company",
+    "name": "Acme Analytics",
+    "website": "https://acme.example.com",
+    "overview": "Self-serve web analytics for small teams.",
+    "key_facts": [
+      {"text": "Offers a 30-day free trial", "source_ids": ["S1"]},
+      {"text": "Claims SOC 2 compliance", "source_ids": ["S42"]}
+    ]
+  },
+  "competitor_profiles": [
+    {
+      "entity": "competitor_1",
+      "name": "Rival One",
+      "website": "https://rival-one.example.com",
+      "overview": "Low-cost analytics.",
+      "key_facts": [{"text": "Plans start at $9/month", "source_ids": ["S2"]}]
+    },
+    {
+      "entity": "competitor_2",
+      "name": "Rival Two",
+      "website": "https://rival-two.example.com",
+      "overview": "Enterprise analytics suite.",
+      "key_facts": [{"text": "Targets enterprise teams", "source_ids": ["S3"]}]
+    }
+  ],
+  "comparison_table": [
+    {
+      "dimension": "Pricing & packaging",
+      "company": {"value": "Not publicly available / not verified", "status": "unavailable", "source_ids": []},
+      "competitor_1": {"value": "From $9/month", "status": "verified", "source_ids": ["S2"]},
+      "competitor_2": {"value": "Contact sales", "status": "verified", "source_ids": []},
+      "takeaway": "Acme should publish pricing to compete with Rival One's transparency."
+    }
+  ],
+  "similarities": [{"text": "All three target website owners", "supporting_source_ids": ["S1", "S2"]}],
+  "key_differentiators": [{"text": "Acme emphasises simplicity", "supporting_source_ids": ["S1"]}],
+  "strengths_weaknesses": [
+    {"entity": "company", "strengths": [{"text": "Simple onboarding"}], "weaknesses": [{"text": "Opaque pricing"}]}
+  ],
+  "market_gaps": [{"text": "Mid-market teams are underserved"}],
+  "opportunities": [{"text": "Publish transparent pricing"}],
+  "threats": [{"text": "Rival One undercuts on price", "supporting_source_ids": ["S2"]}],
+  "recommendations": [
+    {"priority": 2, "title": "Add case studies", "rationale": "Builds trust", "actions": ["Publish 3 case studies"], "impact": "medium", "effort": "low"},
+    {"priority": 1, "title": "Publish pricing", "rationale": "Competitors are transparent", "actions": ["Create a pricing page"], "impact": "high", "effort": "low", "supporting_source_ids": ["S2"]}
+  ],
+  "sources": [
+    {"id": "S1", "entity": "company", "url": "https://acme.example.com/", "title": "Acme", "page_type": "homepage"},
+    {"id": "S2", "entity": "competitor_1", "url": "https://rival-one.example.com/pricing", "title": "Pricing", "page_type": "pricing"},
+    {"id": "S3", "entity": "competitor_2", "url": "https://rival-two.example.com/", "title": "Rival Two", "page_type": "homepage"}
+  ],
+  "limitations": ["Acme pricing page not found."]
+}

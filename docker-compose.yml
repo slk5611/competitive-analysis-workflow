@@ -1,0 +1,55 @@
+# PostgreSQL and n8n for local development. The backend runs on the host with uvicorn.
+# Values come from .env (see .env.example).
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ca_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ca_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-competitive_analysis}
+    ports:
+      - "${POSTGRES_HOST_PORT:-5434}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ca_user} -d ${POSTGRES_DB:-competitive_analysis}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:3.6.5
+    container_name: ca_n8n
+    ports:
+      - "5678:5678"
+    environment:
+      GENERIC_TIMEZONE: UTC
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: http://localhost:5678/
+      N8N_SECURE_COOKIE: "false"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?set N8N_ENCRYPTION_KEY in .env}
+      # Read by the workflow at run time, so the exported JSON holds no secrets.
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      NODE_FUNCTION_ALLOW_BUILTIN: crypto,dns,net,url
+      CA_WEBHOOK_SECRET: ${N8N_WEBHOOK_SECRET:?set N8N_WEBHOOK_SECRET in .env}
+      CA_CALLBACK_SECRET: ${N8N_CALLBACK_SECRET:?set N8N_CALLBACK_SECRET in .env}
+      CA_BACKEND_BASE_URL: ${N8N_BACKEND_BASE_URL:-http://host.docker.internal:8000}
+      CA_LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      CA_LLM_MODEL: ${LLM_MODEL:-}
+      CA_LLM_API_KEY: ${LLM_API_KEY:-}
+      CA_LLM_BASE_URL: ${LLM_BASE_URL:-}
+      CA_RESEARCH_USER_AGENT: ${RESEARCH_USER_AGENT:-CompetitiveAnalysisPoC/1.0 (+research bot; respects robots.txt)}
+      CA_MAX_PAGES_PER_COMPANY: ${MAX_PAGES_PER_COMPANY:-6}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n:/workflows:ro
+
+volumes:
+  pgdata:
+  n8n_data:
